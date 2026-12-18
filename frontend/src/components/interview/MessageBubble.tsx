@@ -33,7 +33,7 @@ export function MessageBubble({ message }: MessageBubbleProps) {
         className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${
           isAi
             ? "rounded-tl-sm border border-slate-200 bg-white text-slate-800"
-            : "rounded-tr-sm bg-blue-600 text-white"
+            : "rounded-tr-sm bg-violet-700 text-white"
         }`}
       >
         {message.content}

@@ -9,9 +9,10 @@ export default function PrivacyPage() {
   const { consents, deletions, isLoading, error, revoke } = useConsent();
 
   return (
-    <main className="mx-auto max-w-4xl space-y-8 px-4 py-8">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">
+    <main className="mx-auto max-w-4xl space-y-8 px-5 py-10">
+      <div className="rounded-2xl border border-[#e1e4dd] bg-white/90 p-7">
+        <p className="text-xs font-semibold uppercase tracking-[.16em] text-[#506c52]">Your data, your choice</p>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
           Privacy &amp; Consent
         </h1>
         <p className="mt-1 text-sm text-slate-600">

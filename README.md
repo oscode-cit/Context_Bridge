@@ -170,6 +170,21 @@ The frontend is **one codebase** owned by **two members**. The backend is split 
 
 ## Getting Started
 
+### Current local implementation
+
+The repository now includes a runnable FastAPI API and Next.js web app. The API uses SQLite for local development; Docker Compose stores its database in a named volume.
+
+```powershell
+# From the repository root, with Docker Desktop running
+docker compose -f deploy/docker-compose.yml up --build
+```
+
+Open `http://localhost:3000` for the web app and `http://localhost:8000/docs` for the API. The first account registered is the initial administrator. Create a club from **Clubs & projects** before starting a handover. Invitees must register first; club admins can then add an existing account to a club. For local AI interview prompts and grounded answer generation, install and start Ollama on the host, then pull `llama3.2:3b`; without it, the API uses its scripted interview questions and excerpt based answer fallback.
+
+For separate development servers, install `backend/requirements.txt`, run `uvicorn app.main:app --reload --port 8000` from `backend/`, then run `npm install` and `npm run dev` from `frontend/`. Copy the `.env.example` files when configuring local settings. Set a unique `JWT_SECRET` outside local development.
+
+The local implementation is still an MVP: retrieval uses lexical ranking rather than vector embeddings, entity extraction is rule based, deletion is immediate in the local SQLite store, and the dashboard includes illustrative summary metrics. Review the security, migration, and deployment requirements before using it with real club data.
+
 ### Prerequisites
 
 - Git
@@ -216,7 +231,7 @@ npm run dev
 
 Frontend will be available at http://localhost:3000.
 
-### Full stack with Docker (once Docker files are added)
+### Full stack with Docker
 
 ```
 docker compose up --build

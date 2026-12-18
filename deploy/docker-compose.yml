@@ -1,0 +1,22 @@
+services:
+  api:
+    build: ../backend
+    ports: ["8000:8000"]
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-local-development-change-me}
+      CONTEXTBRIDGE_DB: /data/contextbridge.db
+      CORS_ORIGINS: http://localhost:3000
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    volumes: [contextbridge-data:/data]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+  web:
+    build: ../frontend
+    ports: ["3000:3000"]
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on: [api]
+    restart: unless-stopped
+volumes:
+  contextbridge-data:

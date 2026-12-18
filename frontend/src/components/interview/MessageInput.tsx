@@ -1,6 +1,7 @@
 "use client";
 
 import React, { FormEvent, useState } from "react";
+import { ArrowUp } from "lucide-react";
 
 export interface MessageInputProps {
   onSend: (content: string) => Promise<void> | void;
@@ -47,14 +48,14 @@ export function MessageInput({
         }}
         disabled={disabled || isSending}
         placeholder={placeholder}
-        className="flex-1 resize-none rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:bg-slate-100 disabled:text-slate-500"
+        className="flex-1 resize-none rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-violet-400 focus:outline-none focus:ring-4 focus:ring-violet-500/10 disabled:bg-slate-100 disabled:text-slate-500"
       />
       <button
         type="submit"
         disabled={disabled || isSending || !text.trim()}
-        className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-300"
+        className="inline-flex items-center gap-2 rounded-xl bg-violet-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-violet-800 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:bg-slate-300"
       >
-        {isSending ? "Sending..." : "Send"}
+        {isSending ? "Sending…" : <>Send <ArrowUp size={15}/></>}
       </button>
     </form>
   );
