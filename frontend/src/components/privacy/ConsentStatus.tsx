@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ConsentRecord } from "../../lib/api/privacy";
+import { ShieldCheck, ShieldOff } from "lucide-react";
 
 export interface ConsentStatusProps {
   consents: ConsentRecord[];
@@ -24,10 +25,11 @@ export function ConsentStatus({ consents, onRevoke }: ConsentStatusProps) {
         return (
           <li
             key={consent.id}
-            className="flex flex-col justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center"
+            className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md sm:flex-row sm:items-center"
           >
             <div className="space-y-1">
               <div className="flex items-center gap-2">
+                {isRevoked ? <ShieldOff size={16} className="text-slate-400"/> : <ShieldCheck size={16} className="text-emerald-600"/>}
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
                     isRevoked
@@ -50,7 +52,7 @@ export function ConsentStatus({ consents, onRevoke }: ConsentStatusProps) {
                     key={s}
                     className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-700"
                   >
-                    {s}
+                    {s.replaceAll("_", " ")}
                   </span>
                 ))}
               </div>
@@ -59,8 +61,8 @@ export function ConsentStatus({ consents, onRevoke }: ConsentStatusProps) {
             {!isRevoked && onRevoke && (
               <button
                 type="button"
-                onClick={() => void onRevoke(consent.id)}
-                className="rounded-lg border border-rose-300 px-3 py-1.5 text-xs font-medium text-rose-700 transition hover:bg-rose-50 focus:outline-none focus:ring-2 focus:ring-rose-500"
+                onClick={() => { if (window.confirm("Revoke this consent? The related interview transcript and knowledge chunks will be deleted.")) void onRevoke(consent.id); }}
+                className="rounded-lg border border-rose-200 px-3 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-50 focus:outline-none focus:ring-2 focus:ring-rose-500"
               >
                 Revoke Consent
               </button>

@@ -23,9 +23,7 @@ export default function KnowledgeChunksPage() {
       .then((data) => {
         if (!active) return;
         setChunks(data);
-        if (data.length > 0 && !selected) {
-          setSelected(data[0]);
-        }
+        setSelected((current) => current ?? data[0] ?? null);
       })
       .catch((err) => {
         if (active) {

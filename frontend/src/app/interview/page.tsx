@@ -1,10 +1,13 @@
 "use client";
 
-import React, { FormEvent, useState } from "react";
+import React, { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { startInterview } from "../../lib/api/interview";
 import { ConsentScope } from "../../lib/api/privacy";
 import { useConsent } from "../../lib/hooks/useConsent";
+import { apiRequest } from "../../lib/api/interview";
+
+type Option = { id: string; name: string };
 
 const ALL_SCOPES: { value: ConsentScope; label: string; description: string }[] = [
   {
@@ -36,6 +39,11 @@ export default function StartInterviewPage() {
   const [consentChecked, setConsentChecked] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [clubs, setClubs] = useState<Option[]>([]);
+  const [projects, setProjects] = useState<Option[]>([]);
+
+  useEffect(() => { apiRequest<Option[]>("/api/clubs").then((items) => { setClubs(items); if (items.length === 1) setClubId(items[0].id); }).catch(() => setError("Sign in and create a club before starting an interview.")); }, []);
+  useEffect(() => { if (!clubId) { setProjects([]); setProjectId(""); return; } apiRequest<Option[]>(`/api/clubs/${clubId}/projects`).then(setProjects).catch(() => setProjects([])); }, [clubId]);
 
   const toggleScope = (scope: ConsentScope) => {
     setScopes((prev) =>
@@ -97,15 +105,13 @@ export default function StartInterviewPage() {
           >
             Club ID
           </label>
-          <input
+          <select
             id="club-id"
-            type="text"
             required
             value={clubId}
             onChange={(e) => setClubId(e.target.value)}
-            placeholder="e.g. c1a2b3c4-d5e6-4f70-8a9b-0c1d2e3f4a5b"
             className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-          />
+          ><option value="">Choose a club</option>{clubs.map((club) => <option key={club.id} value={club.id}>{club.name}</option>)}</select>
         </div>
 
         <div>
@@ -115,14 +121,12 @@ export default function StartInterviewPage() {
           >
             Project ID <span className="text-slate-400">(optional)</span>
           </label>
-          <input
+          <select
             id="project-id"
-            type="text"
             value={projectId}
             onChange={(e) => setProjectId(e.target.value)}
-            placeholder="Optional project UUID"
             className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-          />
+          ><option value="">General club handover</option>{projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}</select>
         </div>
 
         <fieldset className="space-y-3">

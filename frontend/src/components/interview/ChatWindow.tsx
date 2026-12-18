@@ -18,7 +18,7 @@ export function ChatWindow({ messages, isSending = false }: ChatWindowProps) {
 
   return (
     <div
-      className="flex-1 space-y-4 overflow-y-auto bg-slate-50 p-4"
+      className="flex-1 space-y-5 overflow-y-auto bg-[#faf9fc] p-5 sm:p-7"
       role="log"
       aria-live="polite"
       aria-label="Interview conversation"
